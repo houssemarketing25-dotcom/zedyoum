@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landing Page</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Tahoma, Arial;
+    background: url("C:\Users\Admin\Desktop\landing-page\background.jpg.png") no-repeat center center/cover;
+    height: 100vh;
+    color: #fff;
+    text-align: center;
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.336);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+video {
+    max-width: 90%;
+    border-radius: 15PX;
+    margin-bottom: 25px;
+}
+
+.timer {
+    font-size: 32px;
+    margin: 15px 0;
+    color: #ff6200;
+}
+
+.button {
+    background: #25D366;
+    color: white;
+    padding: 15px 40px;
+    font-size: 22px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #1ebe5d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <!-- الفيديو -->
+    <video controls>
+        <source src="C:\Users\Admin\Desktop\landing-page\video.mp4.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو
+    </video>
+
+    <!-- المؤقت -->
+    <div class="timer" id="countdown">00:00:00</div>
+
+    <!-- زر الدفع -->
+    <a class="button" href="https://wa.me/212600000000" target="_blank">
+        ادفع هنا
+    </a>
+
+</div>
+
+<script>
+// مدة المؤقت (مثلا 1 ساعة)
+let time = 4320 * 60;
+
+function startTimer() {
+    let hours = Math.floor(time / 3600);
+    let minutes = Math.floor((time % 3600) / 60);
+    let seconds = time % 60;
+
+    document.getElementById("countdown").innerHTML =
+        `${hours.toString().padStart(2, '0')}:` +
+        `${minutes.toString().padStart(2, '0')}:` +
+        `${seconds.toString().padStart(2, '0')}`;
+
+    if (time > 0) {
+        time--;
+    }
+}
+
+setInterval(startTimer, 1000);
+</script>
+
+</body>
+</html>
